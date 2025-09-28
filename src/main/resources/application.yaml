@@ -1,0 +1,34 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /bank
+jwt:
+  secret: 45434345SDjvekeriuvDFDj34DIUnjh4SI434dfjm3
+  lifetime: 30m
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/bank
+    username: postgres
+    password: Admin
+    liquibase:
+      enabled: true
+      change-log: classpath:/db/changelog/db.changelog-master.yaml
+
+
+
+  spring:
+    jpa:
+      hibernate:
+        ddl-auto: none
+
+
+  main:
+    allow-circular-references: true
+
+    springdoc:
+      api-docs:
+        path: /api-docs
+      swagger-ui:
+        path: /swagger
+        operations-sorter: method
